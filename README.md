@@ -1,74 +1,47 @@
-# 🔀 MAC Address Changer
+# MAC Address Changer
 
-A simple yet powerful command-line tool written in Python to **view and change the MAC address** of a network interface on Linux systems.
+A small interactive Python script for Linux network-interface administration. It reads an interface address with `ifconfig`, checks the typed address format and reads the interface again after a requested change.
 
----
+> **Use an isolated lab device you own or administer.** A change temporarily brings the interface down and can disconnect a remote session. The script has no automatic rollback. Use a local console and keep a separate recovery path available.
 
-## 📋 Features
+## Setup
 
-- Displays the **current MAC address** of any network interface
-- Validates MAC address format before applying changes
-- Changes the MAC address using `ifconfig`
-- Confirms whether the change was **successfully applied**
-
----
-
-## 🛠️ Requirements
-
-- **OS**: Linux (uses `ifconfig`)
-- **Python**: 3.x
-- **Privileges**: Must be run as `root` or with `sudo`
-- **Dependency**: `net-tools` package (provides `ifconfig`)
-
-Install `net-tools` if not already installed:
+Python 3, Git and the Linux `net-tools` package are required for the full program. There are no third-party Python packages. On Debian or Ubuntu, install missing tools with `sudo apt install git python3 net-tools`.
 
 ```bash
-sudo apt install net-tools
+git clone https://github.com/moviii/MAC_Changer-Simple-Script.git
+cd MAC_Changer-Simple-Script
+python3 --version
+command -v ifconfig
+python3 -m py_compile mac_changer.py
 ```
 
----
+The last command checks Python syntax without running the interactive program. Documentation and mock-based tests need no administrator privileges.
 
-## 🚀 Usage
+## Before using the script
 
-```bash
-sudo python3 mac_changer.py
-```
+The entry point is [mac_changer.py](mac_changer.py). It prompts immediately when run or imported. It asks for an interface name and a colon-separated address. A valid format alone cannot establish that an address is appropriate for a particular network.
 
-You will be prompted to enter:
-1. The **network interface** (e.g., `eth0`, `wlan0`)
-2. The **new MAC address** in the format `XX:XX:XX:XX:XX:XX`
+- Record the original configuration using your normal administration tools before any approved change.
+- The operating system controls whether a change is allowed. Stop on permission errors or an unknown interface.
+- If an operation fails, check the interface state using your normal local recovery procedure. Some subprocess exit codes go unchecked, and the final string comparison is case-sensitive.
 
-### Example
+## Code guide
 
-```
-========================================
-      MAC Address Changer Tool
-========================================
-Enter network interface (example: eth0, wlan0): eth0
-[+] Current MAC Address: aa:bb:cc:dd:ee:ff
-Enter new MAC address: 00:11:22:33:44:55
-[+] Changing MAC address...
-[+] MAC successfully changed to 00:11:22:33:44:55
-```
+| Function | Responsibility |
+| --- | --- |
+| `get_current_mac` | Parse the first matching address from the command output |
+| `is_valid_mac` | Check the six-pair text format |
+| `change_mac` | Request the interface state changes |
 
----
+## Troubleshooting
 
-## ⚠️ Disclaimer
+If `command -v ifconfig` prints nothing, check the package installation and whether your shell includes the system administration directory in its path. When reporting a parsing problem, use fabricated command output and omit actual device identifiers.
 
-This tool is intended for **educational and ethical use only**. Changing your MAC address may violate the terms of service of some networks. Always ensure you have proper authorization before using this tool.
+## Contributing
 
----
+Browse [starter issues](https://github.com/moviii/MAC_Changer-Simple-Script/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) and read the [contribution guide](CONTRIBUTING.md). Please include a small, reproducible example and your verification results.
 
-## 📁 Project Structure
+## License
 
-```
-Linnux/
-├── mac_changer.py   # Main script
-└── README.md        # Project documentation
-```
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+Original project code and documentation are available under the [MIT license](LICENSE). Python and system utilities retain their own licenses.
