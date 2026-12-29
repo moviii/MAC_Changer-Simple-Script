@@ -17,7 +17,7 @@ Read `mac_changer.py` as text. It prompts at module scope, so importing it can t
 
 ## Check your work
 
-Run `python3 -m py_compile mac_changer.py`. For behavior changes include a mock-based test for the happy path and a failure path, with no elevated permissions or changes to host networking.
+Run `python3 -m py_compile mac_changer.py`. Run `python3 -m unittest discover -s tests` for the offline checks. For behavior changes include a mock-based test for the happy path and a failure path, with no elevated permissions or changes to host networking.
 
 For a documentation change, preview the rendered Markdown, follow relative links and check the instructions from a clean checkout. For a bug fix, describe what failed before the change and how to reproduce the corrected result.
 
