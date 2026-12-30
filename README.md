@@ -34,6 +34,22 @@ The entry point is [mac_changer.py](mac_changer.py). It prompts immediately when
 | `is_valid_mac` | Check the six-pair text format |
 | `change_mac` | Request the interface state changes |
 
+### A valid format is not a confirmed change
+
+The program goes through three stages. Each one answers a different question.
+
+| Stage | Function | What it tells you | What it does not tell you |
+| --- | --- | --- | --- |
+| 1. Format check | `is_valid_mac` | The text has six pairs of hexadecimal digits separated by colons | Whether the address suits your network or the system will accept it |
+| 2. System request | `change_mac` | The commands were started | Whether they worked. Their exit codes are not checked |
+| 3. Readback | `get_current_mac`, then a comparison | The address the system reports now is the same text that was typed | Whether the network connection works |
+
+Only the third stage supports the message `MAC successfully changed`. The program exits with 0 in that case, 1 when the readback differs and 2 when the format is wrong.
+
+**An invented example.** Someone types a well-formed address, so stage 1 passes. The system refuses the request in stage 2, and the program does not notice. In stage 3 the interface still reports the old address, and the program prints `MAC address change failed.` The format was valid the whole time.
+
+That message does not mean that nothing happened. The interface was asked to go down before the change and up after it, and either step can fail on its own. The comparison also treats `AA` and `aa` as different, so a change can be reported as failed when only the letter case differs. Look at the interface state with your normal local tools before you continue.
+
 ## Troubleshooting
 
 If `command -v ifconfig` prints nothing, check the package installation and whether your shell includes the system administration directory in its path. When reporting a parsing problem, use fabricated command output and omit actual device identifiers.
