@@ -38,35 +38,40 @@ def is_valid_mac(mac):
     return re.match(pattern, mac)
 
 
-print("========================================")
-print("      MAC Address Changer Tool")
-print("========================================")
+def main():
+    print("========================================")
+    print("      MAC Address Changer Tool")
+    print("========================================")
 
-try:
-    interface = input("Enter network interface (example: eth0, wlan0): ")
-    current_mac = get_current_mac(interface)
+    try:
+        interface = input("Enter network interface (example: eth0, wlan0): ")
+        current_mac = get_current_mac(interface)
 
-    if current_mac:
-        print(f"[+] Current MAC Address: {current_mac}")
-    else:
-        print("[-] Could not read MAC address.")
+        if current_mac:
+            print(f"[+] Current MAC Address: {current_mac}")
+        else:
+            print("[-] Could not read MAC address.")
 
-    new_mac = input("Enter new MAC address: ")
-except (KeyboardInterrupt, EOFError):
-    print("\n[-] Operation cancelled.")
-    sys.exit(EXIT_CANCELLED)
+        new_mac = input("Enter new MAC address: ")
+    except (KeyboardInterrupt, EOFError):
+        print("\n[-] Operation cancelled.")
+        return EXIT_CANCELLED
 
-if not is_valid_mac(new_mac):
-    print("[-] Invalid MAC address format.")
-    sys.exit(EXIT_INVALID_INPUT)
+    if not is_valid_mac(new_mac):
+        print("[-] Invalid MAC address format.")
+        return EXIT_INVALID_INPUT
 
-change_mac(interface, new_mac)
+    change_mac(interface, new_mac)
 
-updated_mac = get_current_mac(interface)
+    updated_mac = get_current_mac(interface)
 
-if updated_mac == new_mac:
-    print(f"[+] MAC successfully changed to {updated_mac}")
-    sys.exit(EXIT_OK)
-else:
+    if updated_mac == new_mac:
+        print(f"[+] MAC successfully changed to {updated_mac}")
+        return EXIT_OK
+
     print("[-] MAC address change failed.")
-    sys.exit(EXIT_FAILURE)
+    return EXIT_FAILURE
+
+
+if __name__ == "__main__":
+    sys.exit(main())
