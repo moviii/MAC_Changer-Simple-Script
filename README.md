@@ -4,6 +4,8 @@ A small interactive Python script for Linux network-interface administration. It
 
 > **Use an isolated lab device you own or administer.** A change temporarily brings the interface down and can disconnect a remote session. The script has no automatic rollback. Use a local console and keep a separate recovery path available.
 
+[Documentation index](docs/README.md): find setup, safety notes, help and tests by task.
+
 ## Setup
 
 Python 3, Git and the Linux `net-tools` package are required for the full program. There are no third-party Python packages. On Debian or Ubuntu, install missing tools with `sudo apt install git python3 net-tools`.
