@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive MAC address changer.
+"""Interactive MAC address changer. Prompts and success output go to stdout; failure messages go to stderr.
 
 Exit codes:
     0   Success (requested MAC address was verified).
@@ -49,7 +49,7 @@ try:
     if current_mac:
         print(f"[+] Current MAC Address: {current_mac}")
     else:
-        print("[-] Could not read MAC address.")
+        print("[-] Could not read MAC address.", file=sys.stderr)
 
     new_mac = input("Enter new MAC address: ")
 except (KeyboardInterrupt, EOFError):
@@ -57,7 +57,7 @@ except (KeyboardInterrupt, EOFError):
     sys.exit(EXIT_CANCELLED)
 
 if not is_valid_mac(new_mac):
-    print("[-] Invalid MAC address format.")
+    print("[-] Invalid MAC address format.", file=sys.stderr)
     sys.exit(EXIT_INVALID_INPUT)
 
 change_mac(interface, new_mac)
@@ -68,5 +68,5 @@ if updated_mac == new_mac:
     print(f"[+] MAC successfully changed to {updated_mac}")
     sys.exit(EXIT_OK)
 else:
-    print("[-] MAC address change failed.")
+    print("[-] MAC address change failed.", file=sys.stderr)
     sys.exit(EXIT_FAILURE)
