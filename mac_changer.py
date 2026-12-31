@@ -53,7 +53,7 @@ try:
 
     new_mac = input("Enter new MAC address: ")
 except (KeyboardInterrupt, EOFError):
-    print("\n[-] Operation cancelled.")
+    print("\n[-] Operation cancelled.", file=sys.stderr)
     sys.exit(EXIT_CANCELLED)
 
 if not is_valid_mac(new_mac):
