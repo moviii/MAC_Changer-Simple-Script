@@ -63,3 +63,13 @@ Browse [starter issues](https://github.com/moviii/MAC_Changer-Simple-Script/issu
 ## License
 
 Original project code and documentation are available under the [MIT license](LICENSE). Python and system utilities retain their own licenses.
+
+## Troubleshooting startup errors
+
+These checks only read system state; they do not change any interface.
+
+| Symptom | Likely cause | Read-only check | What to do |
+| --- | --- | --- | --- |
+| `FileNotFoundError` or "command not found" mentioning `ifconfig` | The `net-tools` package is not installed, so the script cannot read the interface | `command -v ifconfig` prints nothing | Install `net-tools` using your distribution's package manager, then try again |
+| "Could not read MAC address" right after entering the interface name | The interface name does not exist on this machine (typo, or a different name such as `enp0s3` instead of `eth0`) | `ip link show` lists the real interface names | Re-run and enter a name from that list exactly as shown |
+| "Operation not permitted" or a permission error when the change is requested | The account is not allowed to administer network interfaces on this machine | `id` shows your user and groups | Stop and ask the system administrator for help. Do not retry with broader privileges or on a machine you do not administer |
